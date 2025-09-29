@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="download.webp">
+<title>Mental Health | Login</title>
+<style>
+  /* Basic reset */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: url('mental-health-awareness-banner.jpg') no-repeat center center;
+    background-size: cover; 
+  }
+
+  .login-container {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    width: 350px;
+  }
+
+  .login-container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 1.8rem;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 12px;
+    font-size: 1rem;
+    border: 1.8px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .input-group input:focus {
+    border-color: #4ba24e;
+    box-shadow: 0 0 8px #85fa73aa;
+  }
+
+  .input-group label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: white;
+    padding: 0 6px;
+    color: #999;
+    font-size: 1rem;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+  }
+
+  .input-group input:focus + label,
+  .input-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    left: 8px;
+    font-size: 0.75rem;
+    color: #764ba2;
+    font-weight: 600;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    background: #63dd7f;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  button:hover {
+    background: #5a3580;
+    box-shadow: 0 6px 12px #5a3580aa;
+  }
+
+  @media (max-width: 400px) {
+    .login-container {
+      width: 90%;
+      padding: 1.5rem 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Login</h2>
+  <form id="loginForm">
+    <div class="input-group">
+      <input type="text" id="username" name="username" placeholder=" " required />
+      <label for="username">Username</label>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" name="password" placeholder=" " required />
+      <label for="password">Password</label>
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<script>
+  // Simple hash function (not secure, for demo only)
+  function hashPassword(password) {
+    let hash = 0;
+    for (let i = 0; i < password.length; i++) {
+      hash = (hash << 5) - hash + password.charCodeAt(i);
+      hash |= 0; // Convert to 32bit integer
+    }
+    return hash.toString();
+  }
+
+  // Simulated user database with hashed passwords
+  const usersDB = [
+    { username: "MsDawn", passwordHash: hashPassword("Prof") },
+    { username: "admin", passwordHash: hashPassword("admin000") }
+  ];
+
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const username = form.username.value;
+    const password = form.password.value;
+    const passwordHash = hashPassword(password);
+
+    const user = usersDB.find(u => u.username === username);
+
+    if (user && user.passwordHash === passwordHash) {
+      // Successful login, navigate to info.html
+      window.location.href = "info.html";
+    } else {
+      alert("Invalid username or password");
+    }
+  });
+</script>
+
+</body>
+</html>

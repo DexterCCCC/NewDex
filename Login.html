@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login Form with Unique Functions</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .login-container {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin: 12px 0 5px;
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  button {
+    width: 100%;
+    padding: 10px;
+    background: #5cb85c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    margin-top: 15px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #4cae4c;
+  }
+  .message {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Login Form</h2>
+  <label for="username">Username:</label>
+  <input type="text" id="username" placeholder="Enter username" required />
+
+  <label for="password">Password:</label>
+  <input type="password" id="password" placeholder="Enter password" required />
+
+  <button onclick="login()">Login</button>
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+// Simulate a simple user database with hashed passwords
+const usersDB = [
+  { username: "user1", passwordHash: hashPassword("pass1234") },
+  { username: "admin", passwordHash: hashPassword("admin000") }
+];
+
+// Simple hash function (for demo only, use secure hashing in real apps)
+function hashPassword(password) {
+  let hash = 0;
+  for (let i = 0; i < password.length; i++) {
+    hash = (hash << 5) - hash + password.charCodeAt(i);
+    hash |= 0;
+  }
+  return hash.toString();
+}
+
+// Unique function: validate username and password input format
+function validateInput(username, password) {
+  if (username.length < 4) {
+    return "Username must be at least 4 characters";
+  }
+  if (password.length < 6) {
+    return "Password must be at least 6 characters";
+  }
+  return "";
+}
+
+// Login function with validation, password hash comparison and session token
+function login() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  const validationMsg = validateInput(username, password);
+  if (validationMsg) {
+    showMessage(validationMsg, "red");
+    return;
+  }
+
+  const user = usersDB.find(u => u.username === username);
+  if (!user) {
+    showMessage("Invalid username", "red");
+    return;
+  }
+
+  if (user.passwordHash !== hashPassword(password)) {
+    showMessage("Incorrect password", "red");
+    return;
+  }
+
+  // Generate a session token (Base64 encoded username + timestamp)
+  const sessionToken = btoa(username + ":" + new Date().getTime());
+  showMessage(`Login successful! Session token: ${sessionToken}`, "green");
+}
+
+function showMessage(msg, color) {
+  const msgDiv = document.getElementById("message");
+  msgDiv.textContent = msg;
+  msgDiv.style.color = color;
+}
+
+</script>
+
+</body>
+</html>
